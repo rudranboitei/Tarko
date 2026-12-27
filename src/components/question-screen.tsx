@@ -218,30 +218,32 @@ export function QuestionScreen(props: Props) {
             })}
           </div>
 
-          <div className="flex flex-1 flex-col items-center px-2 pt-3 text-center [@media(max-height:720px)]:pt-2">
-            {picked ? (
-              <div className="flex flex-col items-center gap-1.5">
-                <p
-                  className={cn(
-                    "font-hand text-[34px] leading-none font-bold tracking-[1.5px] uppercase [@media(max-height:720px)]:text-[30px]",
-                    picked.result.correct ? "text-[#2db55d]" : "text-[#ef5a5a]",
-                  )}
-                >
-                  {picked.result.correct
-                    ? `${t("Correct!")} +1`
-                    : picked.result.timedOut
-                      ? t("Time’s up!")
-                      : t("Not quite")}
+          <div className="flex flex-1 flex-col items-center px-2 py-3 text-center [@media(max-height:720px)]:py-1.5">
+            <div className="my-auto flex flex-col items-center gap-1.5">
+              {picked ? (
+                <>
+                  <p
+                    className={cn(
+                      "font-hand text-[34px] leading-none font-bold tracking-[1.5px] uppercase [@media(max-height:720px)]:text-[30px]",
+                      picked.result.correct ? "text-[#2db55d]" : "text-[#ef5a5a]",
+                    )}
+                  >
+                    {picked.result.correct
+                      ? `${t("Correct!")} +1`
+                      : picked.result.timedOut
+                        ? t("Time’s up!")
+                        : t("Not quite")}
+                  </p>
+                  <p className="max-w-[330px] text-[15px] leading-[1.4] font-normal text-[#a6a6a6] text-balance [@media(max-height:720px)]:text-sm [@media(max-height:720px)]:leading-[1.35]">
+                    {resultText?.explanation}
+                  </p>
+                </>
+              ) : (
+                <p className="font-hand text-[34px] leading-none font-bold tracking-[1.5px] text-[#8a8a8a] uppercase [@media(max-height:720px)]:text-[30px]">
+                  {props.expired ? t("Time’s up!") : t("Pick one answer")}
                 </p>
-                <p className="max-w-[330px] text-[15px] leading-[1.4] font-normal text-[#a6a6a6] text-balance [@media(max-height:720px)]:text-sm [@media(max-height:720px)]:leading-[1.35]">
-                  {resultText?.explanation}
-                </p>
-              </div>
-            ) : props.expired ? (
-              <p className="font-hand text-[34px] leading-none font-bold tracking-[1.5px] text-[#8a8a8a] uppercase [@media(max-height:720px)]:text-[30px]">
-                {t("Time’s up!")}
-              </p>
-            ) : null}
+              )}
+            </div>
           </div>
 
           <div className="sticky bottom-0 z-10 -mx-4 mt-3 bg-[#050505] px-4 pt-1 pb-[max(env(safe-area-inset-bottom),1rem)] [@media(max-height:720px)]:mt-2 [@media(max-height:720px)]:pt-0 [@media(max-height:720px)]:pb-[max(env(safe-area-inset-bottom),0.75rem)]">
