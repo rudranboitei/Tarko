@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import type { AnswerResult, Art, PublicQuestion } from "@/lib/types";
+import { useEffect, useRef, useState } from "react";
+import type { AnswerResult, PublicQuestion } from "@/lib/types";
 import { useLang, useT } from "@/lib/i18n";
 import { updateProgress } from "@/lib/progress";
 import { play } from "@/lib/sound";
@@ -37,28 +37,19 @@ type Props = {
   onNext: () => void;
 };
 
-const TOPIC: Record<Art, string> = {
-  temple: "Temples",
-  water: "Geography",
-  hills: "Geography",
-  dam: "Geography",
-  history: "History",
-  news: "Current affairs",
-  culture: "Culture",
-};
-
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
 const closeClass =
   "grid size-11 shrink-0 place-items-center rounded-full text-[#050505] outline-none focus-visible:ring-3 focus-visible:ring-ring";
 
 const actionClass =
-  "flex h-14 w-full shrink-0 cursor-pointer items-center justify-center gap-3 rounded-full border-2 px-4 font-hand text-[38px] leading-none font-bold tracking-[2px] uppercase outline-none transition active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-white disabled:cursor-default";
+  "flex h-14 w-full shrink-0 cursor-pointer items-center justify-center gap-3 rounded-full border-2 px-4 font-hand text-[34px] leading-none font-bold tracking-[1.5px] uppercase outline-none transition active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-white disabled:cursor-default [@media(max-height:720px)]:h-[50px]";
 
 /** Tap an answer to put it in the box, then press Check answer. */
 export function QuestionScreen(props: Props) {
   const { question: q, picked, pending, index, total, timer, marks } = props;
   const [choice, setChoice] = useState<{ id: number; option: string } | null>(null);
+  const mainRef = useRef<HTMLElement>(null);
   const selected = choice?.id === q.id ? choice.option : null;
   const sending = pending !== null;
   const locked = sending || !!picked || !!props.expired;
@@ -97,6 +88,11 @@ export function QuestionScreen(props: Props) {
     if (!picked.result.correct) navigator.vibrate?.(120);
   }, [picked]);
 
+  // A new question starts at the top, even after a long explanation was scrolled.
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [q.id]);
+
   const segment = (i: number) => {
     if (i < marks.length) return marks[i] ? "right" : "wrong";
     if (i === index) return picked ? (picked.result.correct ? "right" : "wrong") : "current";
@@ -113,9 +109,9 @@ export function QuestionScreen(props: Props) {
   const mutedAction = "border-[#3d3d3d] bg-transparent text-[#6b6b6b]";
 
   return (
-    <main className="fixed inset-0 z-50 overflow-y-auto">
+    <main ref={mainRef} className="fixed inset-0 z-50 overflow-y-auto">
       <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-white text-[#050505]">
-        <section className="flex shrink-0 flex-col items-center bg-white px-5 pt-[max(env(safe-area-inset-top),1.25rem)] pb-4 text-center text-[#050505]">
+        <section className="flex shrink-0 flex-col items-center bg-white px-5 pt-[max(env(safe-area-inset-top),0.875rem)] pb-3 text-center text-[#050505] [@media(max-height:720px)]:pt-[max(env(safe-area-inset-top),0.625rem)] [@media(max-height:720px)]:pb-2">
           <div className="flex w-full items-center gap-3">
             {props.onExit ? (
               <button type="button" className={closeClass} aria-label={t("Close")} data-sound="back" onClick={props.onExit}>
@@ -155,32 +151,28 @@ export function QuestionScreen(props: Props) {
             </span>
           </div>
 
-          <div className="mt-3 grid h-[50px] w-full grid-cols-[1fr_auto_1fr] items-center">
-            <span className="min-w-0 max-w-full justify-self-start truncate rounded-full border-2 border-[#050505] px-2.5 py-1 text-sm leading-5 font-semibold">
-              {t(TOPIC[q.art])}
-            </span>
-            <h1 className="px-2 font-hand text-5xl leading-none font-bold tracking-[1px] whitespace-nowrap uppercase">
-              {t("Question")} {index + 1}
-            </h1>
-            {timer ? (
+          {timer && (
+            <div className="mt-2 flex w-full justify-end [@media(max-height:720px)]:mt-1.5">
               <QuizTimer key={q.id} timer={timer} stopped={sending || !!picked} onExpire={() => props.onExpire?.(selected ?? "")} />
-            ) : (
-              <span className="size-[50px] shrink-0 justify-self-end" aria-hidden="true" />
+            </div>
+          )}
+
+          <Doodle name={q.art} width={88} className="mt-2 shrink-0 [@media(max-height:720px)]:hidden" />
+
+          <h2
+            className={cn(
+              "mt-2 w-full px-1 text-left font-sans font-bold tracking-[-0.01em] text-[#050505] [@media(max-height:720px)]:mt-1.5",
+              lang === "or"
+                ? "text-[22px] leading-[1.35] [@media(max-height:720px)]:text-[20px] [@media(max-height:720px)]:leading-[1.3]"
+                : "text-[26px] leading-[1.24] [@media(max-height:720px)]:text-[24px] [@media(max-height:720px)]:leading-[1.2]",
             )}
-          </div>
-
-          <Doodle name={q.art} width={130} className="mt-1 shrink-0" />
-
-          <h2 className="mt-3 max-w-[280px] text-balance text-center font-sans text-2xl leading-[1.3] font-bold tracking-[-0.01em] text-[#050505]">
+          >
             {odia?.question ?? q.question}
           </h2>
         </section>
 
-        <section
-          data-sheet
-          className="flex min-h-0 flex-1 flex-col bg-[#050505] px-4 pt-4 pb-[max(env(safe-area-inset-bottom),1.25rem)] text-white"
-        >
-          <div className="flex shrink-0 flex-col gap-3">
+        <section data-sheet className="flex min-h-0 flex-1 flex-col bg-[#050505] px-4 pt-3 text-white [@media(max-height:720px)]:pt-2.5">
+          <div className="flex shrink-0 flex-col gap-2 [@media(max-height:720px)]:gap-1.5">
             {q.options.map((option, i) => {
               const isCorrect = !!picked && option === picked.result.answer;
               const isWrongPick = !!picked && option === picked.choice && !picked.result.correct;
@@ -196,7 +188,7 @@ export function QuestionScreen(props: Props) {
                   data-sound="lock"
                   onClick={() => select(option)}
                   className={cn(
-                    "flex min-h-[57px] w-full shrink-0 cursor-pointer items-center gap-5 rounded-full border-2 py-2.5 pr-5 pl-2.5 text-left outline-none transition focus-visible:ring-3 focus-visible:ring-white disabled:cursor-default",
+                    "flex min-h-[46px] w-full shrink-0 cursor-pointer items-center gap-3 rounded-full border-2 py-1.5 pr-4 pl-2 text-left outline-none transition focus-visible:ring-3 focus-visible:ring-white disabled:cursor-default [@media(max-height:720px)]:min-h-[42px] [@media(max-height:720px)]:py-1",
                     !picked && !isSelected && "border-transparent bg-white text-[#050505] active:scale-[0.99]",
                     !picked && isSelected && "border-white bg-[#050505] text-white",
                     isCorrect && "border-transparent bg-[#17883c] text-white",
@@ -206,7 +198,7 @@ export function QuestionScreen(props: Props) {
                 >
                   <span
                     className={cn(
-                      "grid size-9 shrink-0 place-items-center rounded-full text-lg leading-none font-bold",
+                      "grid size-8 shrink-0 place-items-center rounded-full text-base leading-none font-bold",
                       !picked && !isSelected && "bg-[#050505] text-white",
                       !picked && isSelected && "bg-[#ffffff] text-[#050505]",
                       isCorrect && "bg-[#ffffff] text-[#17883c]",
@@ -217,7 +209,7 @@ export function QuestionScreen(props: Props) {
                     {isCorrect ? <CheckIcon /> : isWrongPick ? <CrossIcon /> : LETTERS[i]}
                   </span>
 
-                  <span className="min-w-0 flex-1 text-xl leading-[1.15] font-medium tracking-[-0.01em]">{word(option)}</span>
+                  <span className="min-w-0 flex-1 text-[17px] leading-[1.2] font-medium tracking-[-0.01em]">{word(option)}</span>
 
                   {isCorrect && <span className="shrink-0 text-sm leading-none font-bold">{t("Right answer")}</span>}
                   {isWrongPick && <span className="shrink-0 text-sm leading-none font-bold">{t("Your pick")}</span>}
@@ -226,59 +218,63 @@ export function QuestionScreen(props: Props) {
             })}
           </div>
 
-          <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 px-2 py-6 text-center">
-            {picked ? (
-              <>
-                <p
-                  className={cn(
-                    "font-hand text-[40px] leading-none font-bold tracking-[2px] uppercase",
-                    picked.result.correct ? "text-[#2db55d]" : "text-[#ef5a5a]",
-                  )}
-                >
-                  {picked.result.correct
-                    ? `${t("Correct!")} +1`
-                    : picked.result.timedOut
-                      ? t("Time’s up!")
-                      : t("Not quite")}
+          <div className="flex flex-1 flex-col items-center px-2 py-3 text-center [@media(max-height:720px)]:py-1.5">
+            <div className="my-auto flex flex-col items-center gap-1.5">
+              {picked ? (
+                <>
+                  <p
+                    className={cn(
+                      "font-hand text-[34px] leading-none font-bold tracking-[1.5px] uppercase [@media(max-height:720px)]:text-[30px]",
+                      picked.result.correct ? "text-[#2db55d]" : "text-[#ef5a5a]",
+                    )}
+                  >
+                    {picked.result.correct
+                      ? `${t("Correct!")} +1`
+                      : picked.result.timedOut
+                        ? t("Time’s up!")
+                        : t("Not quite")}
+                  </p>
+                  <p className="max-w-[330px] text-[15px] leading-[1.4] font-normal text-[#a6a6a6] text-balance [@media(max-height:720px)]:text-sm [@media(max-height:720px)]:leading-[1.35]">
+                    {resultText?.explanation}
+                  </p>
+                </>
+              ) : (
+                <p className="font-hand text-[34px] leading-none font-bold tracking-[1.5px] text-[#8a8a8a] uppercase [@media(max-height:720px)]:text-[30px]">
+                  {props.expired ? t("Time’s up!") : t("Pick one answer")}
                 </p>
-                <p className="max-w-[330px] text-[15px] leading-[1.45] font-normal text-[#a6a6a6] text-balance">
-                  {resultText?.explanation}
-                </p>
-              </>
-            ) : (
-              <p className="font-hand text-[40px] leading-none font-bold tracking-[2px] text-[#8a8a8a] uppercase">
-                {props.expired ? t("Time’s up!") : t("Pick one answer")}
-              </p>
-            )}
+              )}
+            </div>
           </div>
 
-          {props.error && (
-            <p role="alert" className="shrink-0 pb-3 text-center text-sm text-white">
-              {t(props.error)}
-            </p>
-          )}
+          <div className="sticky bottom-0 z-10 -mx-4 mt-3 bg-[#050505] px-4 pt-1 pb-[max(env(safe-area-inset-bottom),1rem)] [@media(max-height:720px)]:mt-2 [@media(max-height:720px)]:pt-0 [@media(max-height:720px)]:pb-[max(env(safe-area-inset-bottom),0.75rem)]">
+            {props.error && (
+              <p role="alert" className="pb-2 text-center text-sm text-white">
+                {t(props.error)}
+              </p>
+            )}
 
-          {picked ? (
-            <button type="button" className={cn(actionClass, whiteAction)} disabled={props.leaving} onClick={props.onNext}>
-              {props.leaving && <Spinner />}
-              {t(props.nextLabel)}
-            </button>
-          ) : props.expired && props.error && props.onRetry ? (
-            <button type="button" className={cn(actionClass, whiteAction)} disabled={sending} onClick={props.onRetry}>
-              {sending && <Spinner />}
-              {t("Try again")}
-            </button>
-          ) : (
-            <button
-              type="button"
-              className={cn(actionClass, selected ? whiteAction : mutedAction)}
-              disabled={locked || !selected}
-              onClick={check}
-            >
-              {sending && <Spinner />}
-              {t("Check answer")}
-            </button>
-          )}
+            {picked ? (
+              <button type="button" className={cn(actionClass, whiteAction)} disabled={props.leaving} onClick={props.onNext}>
+                {props.leaving && <Spinner />}
+                {t(props.nextLabel)}
+              </button>
+            ) : props.expired && props.error && props.onRetry ? (
+              <button type="button" className={cn(actionClass, whiteAction)} disabled={sending} onClick={props.onRetry}>
+                {sending && <Spinner />}
+                {t("Try again")}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className={cn(actionClass, selected ? whiteAction : mutedAction)}
+                disabled={locked || !selected}
+                onClick={check}
+              >
+                {sending && <Spinner />}
+                {t("Check answer")}
+              </button>
+            )}
+          </div>
         </section>
       </div>
     </main>

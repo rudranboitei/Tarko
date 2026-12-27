@@ -45,7 +45,7 @@ export function QuizTimer({ timer, stopped, onExpire }: { timer: Timer; stopped:
   return (
     <div
       className={cn(
-        "grid size-[50px] shrink-0 place-items-center justify-self-end rounded-full border-[4px] border-[#050505] font-sans text-xl leading-none font-bold tabular-nums",
+        "grid size-11 shrink-0 place-items-center justify-self-end rounded-full border-[3px] border-[#050505] font-sans text-lg leading-none font-bold tabular-nums",
         seconds <= WARN && "border-[#A8070A] text-[#A8070A]",
       )}
     >
