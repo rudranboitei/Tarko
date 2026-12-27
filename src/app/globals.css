@@ -1,0 +1,73 @@
+/*
+ * Theme tokens only. There are no custom classes or selectors here:
+ * every screen is styled with Tailwind utilities in its component.
+ */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", "Baloo Bhaina 2 Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: #ffffff;
+  --color-foreground: #050505;
+  --color-card: #ffffff;
+  --color-muted: #efefef;
+  --color-muted-foreground: #4d4d4d;
+  --color-primary: #050505;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #a8070a;
+  --color-accent-foreground: #ffffff;
+  --color-ink: #050505;
+  --color-ink-raised: #1c1c1c;
+  --color-ink-muted: #a6a6a6;
+  --color-nav: #050505;
+  --color-success: #ffdfe1;
+  --color-success-foreground: #a8070a;
+  --color-destructive: #c92a37;
+  --color-destructive-soft: #ffdfe1;
+  --color-gold: #e8878a;
+  --color-ring: #d0151d;
+
+  --font-hand: "Amatic SC", "Baloo Bhaina 2 Variable", cursive;
+  --animate-rise: rise 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  --animate-pop: pop 0.35s ease-out;
+  --animate-shake: shake 0.35s ease-in-out;
+  --animate-fall: fall 1.8s ease-in forwards;
+  --animate-float: float 4s ease-in-out infinite;
+
+  @keyframes pop {
+    50% { transform: scale(1.04); }
+  }
+  @keyframes shake {
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(0.75rem); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fall {
+    from { opacity: 1; transform: translateY(0) rotate(0); }
+    to { opacity: 0; transform: translateY(100vh) rotate(540deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-0.5rem); }
+  }
+}
+
+@font-face { font-family: "Amatic SC"; font-weight: 700; font-display: swap; src: url("./fonts/amatic-sc-700.woff2") format("woff2"); }
+
+@layer base {
+  h1, h2 { font-family: var(--font-hand); letter-spacing: 0.03em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* The black half of a screen flips the text colours; white cards inside it flip them back. */
+[data-sheet] { --color-foreground: #ffffff; --color-muted-foreground: #b3b3b3; --color-primary: #ffffff; --color-primary-foreground: #050505; color: #ffffff; }
+[data-sheet] :is(.bg-card, .bg-muted, .bg-destructive-soft, .bg-success, .bg-white) { --color-foreground: #050505; --color-muted-foreground: #555555; --color-primary: #050505; --color-primary-foreground: #ffffff; color: #050505; }
+[data-sheet] :is(.bg-destructive-soft) { color: #c92a37; }
+[data-sheet] :is(.bg-accent) { color: #ffffff; }
+[data-sheet-action] a { border: 1px solid #050505; }

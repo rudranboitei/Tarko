@@ -1,0 +1,23 @@
+/** Hand-drawn pictures, black lines with a touch of red. */
+const DOODLES = {
+  temple: ["M12 122L160 120M28 121L31 92L139 90L143 120M24 92L85 66L148 89M42 75L85 56L128 73M58 61L86 30L113 59M70 45L101 44M78 30C77 20 95 19 95 30M86 21L86 6", "M87 7L110 12L87 19M73 120L74 103C77 92 95 92 97 103L98 120"],
+  water: ["M14 108q12-9 24 0t24 0t24 0t24 0t24 0t24 0M34 121q12-9 24 0t24 0t24 0t24 0M45 88L125 87Q112 102 85 101T45 88M85 87V30M85 34L52 78H85", "M86 30l24 8-24 9"],
+  hills: ["M10 118L62 48L92 90L116 62L160 118M48 67l14 10 12-11M104 76l12 8 11-9M8 120H162", "M128 22a13 13 0 1 0 1 0"],
+  dam: ["M22 48H150M30 48L24 118M142 48L148 118M52 48V92M76 48V92M100 48V92M124 48V92M12 120H160", "M40 100q9-7 18 0t18 0t18 0t18 0t18 0M52 112q9-7 18 0t18 0t18 0t18 0"],
+  history: ["M85 22a48 48 0 1 0 1 0M85 34a36 36 0 1 0 1 0M85 22V118M37 70H133M51 36L119 104M119 36L51 104", "M85 60a10 10 0 1 0 1 0"],
+  news: ["M38 26H128V112Q128 120 120 120H46Q38 120 38 112ZM52 62H112M52 74H112M52 86H92M52 98H104M128 50H140V108Q140 120 128 120", "M52 40H114V50H52Z"],
+  culture: ["M46 48Q85 30 124 48L118 100Q85 118 52 100ZM46 48Q85 66 124 48M52 56L66 104L80 61L86 109L92 61L104 104L118 56", "M30 30l18 12M140 30l-18 12"],
+  trophy: ["M55 26H115V56C115 92 55 92 55 56ZM55 36H34C34 66 58 66 60 66M115 36H136C136 66 112 66 110 66M85 82V104M62 118H108L102 104H68Z", "M85 40l5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1z"],
+} as const;
+
+export type DoodleName = keyof typeof DOODLES;
+
+export function Doodle({ name, width = 170, strokeWidth = 2, className }: { name: DoodleName; width?: number; strokeWidth?: number; className?: string }) {
+  const [ink, red] = DOODLES[name];
+  return (
+    <svg aria-hidden="true" width={width} height={(width * 130) / 170} viewBox="0 0 170 130" fill="none" stroke="#050505" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d={ink} />
+      <path stroke="#A8070A" d={red} />
+    </svg>
+  );
+}
