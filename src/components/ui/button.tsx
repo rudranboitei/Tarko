@@ -13,6 +13,7 @@ export const buttonVariants = cva(
         white: "bg-card text-foreground hover:bg-muted",
         glass: "bg-foreground/8 text-foreground hover:bg-foreground/15",
         ink: "border border-[#999] text-white",
+        google: "border border-[#747775] bg-white text-[#1f1f1f] hover:bg-[#f2f2f2]",
         destructive: "bg-destructive-soft text-destructive hover:bg-destructive-soft/70",
         link: "rounded-md text-current underline decoration-current/30 underline-offset-4 hover:decoration-current",
       },

@@ -1,5 +1,6 @@
 import { SignInLink } from "@/components/busy";
 import { Countdown } from "@/components/countdown";
+import { GoogleG } from "@/components/icons";
 import { DailyPlayer } from "@/components/daily-player";
 import { T } from "@/components/t";
 import { DAILY_SIZE } from "@/lib/daily-pick";
@@ -50,8 +51,12 @@ export default async function Page({ searchParams }: PageProps<"/daily">) {
               <Go href="/quiz/trial" className={buttonVariants({ variant: "accent", size: "lg", block: true })} data-sound="start">
                 <T>Try 10 questions free</T>
               </Go>
-              <SignInLink next={compare ? `/daily?challenge=${challengeId}` : "/daily"} className={buttonVariants({ variant: "ink", block: true })}>
-                <T>Sign in with Google to play</T>
+              <SignInLink
+                next={compare ? `/daily?challenge=${challengeId}` : "/daily"}
+                className={buttonVariants({ variant: "google", block: true })}
+                icon={<GoogleG />}
+              >
+                <T>Sign in with Google</T>
               </SignInLink>
               <p className="text-center text-sm text-ink-muted">
                 <T>No sign-in needed. Sign in when you want your score to count.</T>

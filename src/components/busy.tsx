@@ -14,12 +14,12 @@ function useLeaving() {
   return [busy, setBusy] as const;
 }
 
-export function SignInLink({ next, className = buttonVariants({ block: true }), children }: { next: string; className?: string; children?: ReactNode }) {
+export function SignInLink({ next, className = buttonVariants({ block: true }), children, icon }: { next: string; className?: string; children?: ReactNode; icon?: ReactNode }) {
   const [busy, setBusy] = useLeaving();
   return (
     // A full page load, because this leaves the site for Google.
     <a href={`/auth/signin?next=${encodeURIComponent(next)}`} className={className} onClick={() => setBusy(true)}>
-      {busy && <Spinner />}
+      {busy ? <Spinner /> : icon}
       {children ?? "Sign in with Google"}
     </a>
   );

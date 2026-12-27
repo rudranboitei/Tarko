@@ -67,7 +67,6 @@ export const DICTIONARY: Record<string, string> = {
   "Set your name and district first": "ପ୍ରଥମେ ଆପଣଙ୍କ ନାମ ଓ ଜିଲ୍ଲା ଦିଅନ୍ତୁ",
   "Compare scores": "ସ୍କୋର୍ ତୁଳନା କରନ୍ତୁ",
   "Practise": "ଅଭ୍ୟାସ",
-  "Sign in with Google to play": "ଖେଳିବା ପାଇଁ Google ସହ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ",
   "Utkala Dibasa week": "ଉତ୍କଳ ଦିବସ ସପ୍ତାହ",
   "Celebrate Odisha Day with a history round.": "ଇତିହାସ ରାଉଣ୍ଡ ସହ ଓଡ଼ିଶା ଦିବସ ପାଳନ କରନ୍ତୁ।",
   "Odia cinema week": "ଓଡ଼ିଆ ସିନେମା ସପ୍ତାହ",
