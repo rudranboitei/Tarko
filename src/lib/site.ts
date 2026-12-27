@@ -9,7 +9,7 @@ export const SITE = {
   domain: "matepachara.fun",
   title: "Mate Pachara: Odisha GK Quiz in Odia and English",
   description:
-    "Free daily Odisha GK quiz in English and Odia. Answer 10 questions, score for your district and take on Cuttack, Puri, Bhubaneswar (Khordha) and more.",
+    "Free daily Odisha GK quiz in English and Odia. Answer 25 questions, score for your district and take on Cuttack, Puri, Bhubaneswar (Khordha) and more.",
   keywords: [
     "Mate Pachara", "ମତେ ପଚାର", "Odia quiz", "Odisha quiz", "Odisha GK quiz", "Odia GK questions", "quiz Bhubaneswar",
     "Odisha district quiz", "Odisha history quiz", "Odisha geography quiz", "Odisha culture quiz",

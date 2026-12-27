@@ -125,7 +125,7 @@ export function QuestionScreen(props: Props) {
             )}
 
             <div
-              className="flex h-[14px] flex-1 items-stretch gap-1"
+              className={cn("flex h-[14px] flex-1 items-stretch", total > 10 ? "gap-0.5" : "gap-1")}
               role="progressbar"
               aria-label={t("Progress")}
               aria-valuemin={0}
@@ -146,7 +146,7 @@ export function QuestionScreen(props: Props) {
               ))}
             </div>
 
-            <span className="w-12 shrink-0 text-right font-hand text-[30px] leading-none font-bold tracking-[0.5px] tabular-nums">
+            <span className="min-w-12 shrink-0 text-right font-hand text-[30px] leading-none font-bold tracking-[0.5px] tabular-nums">
               {index + 1}/{total}
             </span>
           </div>
@@ -218,8 +218,8 @@ export function QuestionScreen(props: Props) {
             })}
           </div>
 
-          <div className="flex flex-1 flex-col items-center px-2 py-3 text-center [@media(max-height:720px)]:py-1.5">
-            <div className="my-auto flex flex-col items-center gap-1.5">
+          <div className="flex flex-1 flex-col items-center justify-center px-2 py-3 text-center [@media(max-height:720px)]:py-1.5">
+            <div className="flex w-full max-w-[340px] flex-col items-center gap-2 [@media(max-height:720px)]:gap-1.5">
               {picked ? (
                 <>
                   <p
@@ -234,9 +234,22 @@ export function QuestionScreen(props: Props) {
                         ? t("Time’s up!")
                         : t("Not quite")}
                   </p>
-                  <p className="max-w-[330px] text-[15px] leading-[1.4] font-normal text-[#a6a6a6] text-balance [@media(max-height:720px)]:text-sm [@media(max-height:720px)]:leading-[1.35]">
+                  <p className="text-[15px] leading-[1.4] font-normal text-[#a6a6a6] text-balance [@media(max-height:720px)]:text-sm [@media(max-height:720px)]:leading-[1.35]">
                     {resultText?.explanation}
                   </p>
+                  {picked.result.source && (
+                    <a
+                      href={picked.result.source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-0.5 inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-1.5 text-xs leading-none font-semibold tracking-wide text-white/90 outline-none transition hover:border-white/50 hover:text-white focus-visible:ring-3 focus-visible:ring-white [@media(max-height:720px)]:py-1"
+                    >
+                      {t("Read source")}
+                      <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7M9 7h8v8" />
+                      </svg>
+                    </a>
+                  )}
                 </>
               ) : (
                 <p className="font-hand text-[34px] leading-none font-bold tracking-[1.5px] text-[#8a8a8a] uppercase [@media(max-height:720px)]:text-[30px]">

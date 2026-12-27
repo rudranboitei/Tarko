@@ -1,4 +1,4 @@
-export const DAILY_SIZE = 10;
+export const DAILY_SIZE = 25;
 
 /** Takes newly written questions and the ones unused the longest, then mixes their order. */
 export function pickDailyIds(

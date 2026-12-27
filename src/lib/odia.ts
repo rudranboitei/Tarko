@@ -89,7 +89,7 @@ export const DICTIONARY: Record<string, string> = {
   // Home
   "will win?": "ଜିତିବ?",
   "One Odisha quiz a day. Every point you score counts for home.": "ପ୍ରତିଦିନ ଗୋଟିଏ ଓଡ଼ିଶା କୁଇଜ୍। ଆପଣଙ୍କ ପ୍ରତି ପଏଣ୍ଟ ନିଜ ଜିଲ୍ଲା ପାଇଁ।",
-  "Today’s quiz": "ଆଜିର କୁଇଜ୍", "Daily Brain Battle": "ଦୈନିକ ବୁଦ୍ଧି ଲଢ଼େଇ", "10 questions · 15 seconds each": "୧୦ଟି ପ୍ରଶ୍ନ · ପ୍ରତି ପ୍ରଶ୍ନ ୧୫ ସେକେଣ୍ଡ", "Daily Odisha GK quiz": "ଦୈନିକ ଓଡ଼ିଶା କୁଇଜ୍",
+  "Today’s quiz": "ଆଜିର କୁଇଜ୍", "Daily Brain Battle": "ଦୈନିକ ବୁଦ୍ଧି ଲଢ଼େଇ", "25 questions · 15 seconds each": "୨୫ଟି ପ୍ରଶ୍ନ · ପ୍ରତି ପ୍ରଶ୍ନ ୧୫ ସେକେଣ୍ଡ", "Daily Odisha GK quiz": "ଦୈନିକ ଓଡ଼ିଶା କୁଇଜ୍",
   "Play now": "ଏବେ ଖେଳନ୍ତୁ", "Challenge a district": "ଏକ ଜିଲ୍ଲାକୁ ଚ୍ୟାଲେଞ୍ଜ୍ କରନ୍ତୁ", "See the rankings": "ମାନ୍ୟତା ତାଲିକା ଦେଖନ୍ତୁ",
   "District map": "ଜିଲ୍ଲା ମାନଚିତ୍ର", "Warm up first": "ପ୍ରଥମେ ଅଭ୍ୟାସ କରନ୍ତୁ", History: "ଇତିହାସ", Geography: "ଭୂଗୋଳ", Culture: "ସଂସ୍କୃତି", "In the news": "ଖବରରେ",
   "Kings and freedom": "ରାଜା ଓ ସ୍ୱାଧୀନତା", "Rivers and hills": "ନଦୀ ଓ ପାହାଡ଼", "Temples and arts": "ମନ୍ଦିର ଓ କଳା", "What just happened": "ନୂଆ ଘଟଣା",
@@ -100,7 +100,7 @@ export const DICTIONARY: Record<string, string> = {
   "Players from both sides take the daily quiz. One score each per day.": "ଦୁଇ ପକ୍ଷର ଖେଳାଳି ଦୈନିକ କୁଇଜ୍ ଖେଳନ୍ତି। ଦିନକୁ ଜଣେ ଗୋଟିଏ ସ୍କୋର୍।",
   "The higher average wins, once both districts have at least 5 players.": "ଉଭୟ ଜିଲ୍ଲାରେ ଅତି କମରେ ୫ ଜଣ ଖେଳାଳି ଥିଲେ, ଅଧିକ ହାରାହାରି ଜିତେ।",
   "Ends in": "ଶେଷ ହେବ", // Daily
-  "10 questions. One ranked try a day. New set at midnight.": "୧୦ଟି ପ୍ରଶ୍ନ। ଦିନକୁ ଗୋଟିଏ ସୁଯୋଗ। ରାତି ୧୨ଟାରେ ନୂଆ ପ୍ରଶ୍ନ।",
+  "25 questions. One ranked try a day. New set at midnight.": "୨୫ଟି ପ୍ରଶ୍ନ। ଦିନକୁ ଗୋଟିଏ ସୁଯୋଗ। ରାତି ୧୨ଟାରେ ନୂଆ ପ୍ରଶ୍ନ।",
   "Try 10 questions free": "ମାଗଣାରେ ୧୦ଟି ପ୍ରଶ୍ନ ଖେଳନ୍ତୁ", "No sign-in needed. Sign in when you want your score to count.": "ସାଇନ୍ ଇନ୍ ଦରକାର ନାହିଁ। ସ୍କୋର୍ ଗଣାଯିବା ପାଇଁ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।",
   "Sign in with Google": "Google ସହ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ", "Start quiz": "କୁଇଜ୍ ଆରମ୍ଭ କରନ୍ତୁ", "Resume quiz": "କୁଇଜ୍ ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ", "Loading…": "ଲୋଡ୍ ହେଉଛି…",
   "You have finished today’s quiz.": "ଆପଣ ଆଜିର କୁଇଜ୍ ଶେଷ କରିଛନ୍ତି।", "See your score": "ନିଜ ସ୍କୋର୍ ଦେଖନ୍ତୁ", "Streak: {n} days": "ଲଗାତାର: {n} ଦିନ",
@@ -189,7 +189,7 @@ export const DICTIONARY: Record<string, string> = {
   "Your district is waiting.": "ଆପଣଙ୍କ ଜିଲ୍ଲା ଅପେକ୍ଷା କରିଛି।",
   // Homepage redesign
   "The daily Odisha quiz": "ଦୈନିକ ଓଡ଼ିଶା କୁଇଜ୍",
-  "10 questions · 15 seconds each · one try": "୧୦ଟି ପ୍ରଶ୍ନ · ପ୍ରତି ପ୍ରଶ୍ନ ୧୫ ସେକେଣ୍ଡ · ଗୋଟିଏ ସୁଯୋଗ",
+  "25 questions · 15 seconds each · one try": "୨୫ଟି ପ୍ରଶ୍ନ · ପ୍ରତି ପ୍ରଶ୍ନ ୧୫ ସେକେଣ୍ଡ · ଗୋଟିଏ ସୁଯୋଗ",
   News: "ଖବର",
   "District battle": "ଜିଲ୍ଲା ଲଢ଼େଇ",
   // Ranking and profile redesign

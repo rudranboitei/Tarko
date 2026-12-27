@@ -114,7 +114,7 @@ export default async function Home() {
             <Countdown pill endsOn={today} className="mt-[5px]" />
           </div>
           <p className="mt-[5px] text-[13px] leading-5 text-[#555]">
-            <T>10 questions · 15 seconds each · one try</T>
+            <T>25 questions · 15 seconds each · one try</T>
           </p>
           <Link
             href="/daily"

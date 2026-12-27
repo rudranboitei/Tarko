@@ -2,6 +2,7 @@ import { SignInLink } from "@/components/busy";
 import { Countdown } from "@/components/countdown";
 import { DailyPlayer } from "@/components/daily-player";
 import { T } from "@/components/t";
+import { DAILY_SIZE } from "@/lib/daily-pick";
 import { resultCard } from "@/lib/server/results";
 import { RANKED_SECONDS } from "@/lib/rounds";
 import { getViewer } from "@/lib/server/viewer";
@@ -16,7 +17,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata = pageMeta({
   title: "Today’s Odisha Quiz",
-  description: "Play today’s Odisha quiz: 10 questions, 15 seconds each, one ranked try. Your score counts for your district. New questions at midnight.",
+  description: `Play today’s Odisha quiz: ${DAILY_SIZE} questions, 15 seconds each, one ranked try. Your score counts for your district. New questions at midnight.`,
   path: "/daily",
 });
 export const dynamic = "force-dynamic";
@@ -38,7 +39,7 @@ export default async function Page({ searchParams }: PageProps<"/daily">) {
   const run = streak(days);
   const date = new Date(`${today}T00:00:00+05:30`).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" });
   return (
-    <Shell title="Today’s quiz" sub={`${date} · 10 questions · ${RANKED_SECONDS}s each · one try`}>
+    <Shell title="Today’s quiz" sub={`${date} · ${DAILY_SIZE} questions · ${RANKED_SECONDS}s each · one try`}>
       {compare && (
         <Alert>
           {compare.name} scored {compare.score}/{compare.total} on these questions. Beat it.

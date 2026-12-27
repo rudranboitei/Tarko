@@ -19,7 +19,7 @@ const COPY = {
     path: "/odisha-gk",
     title: "Odisha GK Quiz",
     intro: [
-      `${SITE.name} (${SITE.odiaName}) is a daily quiz about Odisha, in English and Odia. Every day there are 10 new ranked questions with ${RANKED_SECONDS} seconds for each, and your score counts for your district.`,
+      `${SITE.name} (${SITE.odiaName}) is a daily quiz about Odisha, in English and Odia. Every day there are 25 new ranked questions with ${RANKED_SECONDS} seconds for each, and your score counts for your district.`,
       "Practice rounds are free, have no timer and need no sign-in. Every answer comes with an explanation and a source.",
     ],
     play: "Play today’s quiz",
@@ -41,7 +41,7 @@ const COPY = {
     path: "/odia-quiz",
     title: "ଓଡ଼ିଆ କୁଇଜ୍: ଓଡ଼ିଶା ସାଧାରଣ ଜ୍ଞାନ",
     intro: [
-      `${SITE.odiaName} (${SITE.name}) ହେଉଛି ଓଡ଼ିଶା ବିଷୟରେ ଏକ ଦୈନିକ କୁଇଜ୍। ପ୍ରତିଦିନ ୧୦ଟି ନୂଆ ପ୍ରଶ୍ନ, ପ୍ରତି ପ୍ରଶ୍ନ ପାଇଁ ୧୫ ସେକେଣ୍ଡ। ଆପଣଙ୍କ ସ୍କୋର୍ ନିଜ ଜିଲ୍ଲା ପାଇଁ ଗଣାଯାଏ।`,
+      `${SITE.odiaName} (${SITE.name}) ହେଉଛି ଓଡ଼ିଶା ବିଷୟରେ ଏକ ଦୈନିକ କୁଇଜ୍। ପ୍ରତିଦିନ ୨୫ଟି ନୂଆ ପ୍ରଶ୍ନ, ପ୍ରତି ପ୍ରଶ୍ନ ପାଇଁ ୧୫ ସେକେଣ୍ଡ। ଆପଣଙ୍କ ସ୍କୋର୍ ନିଜ ଜିଲ୍ଲା ପାଇଁ ଗଣାଯାଏ।`,
       "ଅଭ୍ୟାସ ମାଗଣା। ସେଥିରେ ସମୟ ସୀମା କିମ୍ବା ସାଇନ୍ ଇନ୍ ଦରକାର ନାହିଁ। ପ୍ରତି ଉତ୍ତର ସହିତ ବୁଝାମଣା ଓ ଉତ୍ସ ଅଛି।",
     ],
     play: "ଆଜିର କୁଇଜ୍ ଖେଳନ୍ତୁ",

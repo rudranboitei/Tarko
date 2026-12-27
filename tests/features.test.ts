@@ -7,14 +7,14 @@ import { safeNext } from "@/lib/safe-next";
 vi.mock("server-only", () => ({}));
 
 describe("daily set", () => {
-  const pool = Array.from({ length: 40 }, (_, i) => ({ id: i + 1, used_on: i < 30 ? "2026-12-01" : null }));
+  const pool = Array.from({ length: 60 }, (_, i) => ({ id: i + 1, used_on: i < 20 ? "2026-12-01" : null }));
   it("includes new and never-used questions, mixed, without repeats", () => {
     const ids = pickDailyIds(pool, [1, 2]);
     expect(ids).toHaveLength(DAILY_SIZE);
     expect(new Set(ids).size).toBe(DAILY_SIZE);
     expect(ids).toEqual(expect.arrayContaining([1, 2]));
-    // The other places go to questions that have never been used (31 to 40).
-    expect(ids.every((id) => id <= 2 || id > 30)).toBe(true);
+    // The other places go to questions that have never been used (21 to 60).
+    expect(ids.every((id) => id <= 2 || id > 20)).toBe(true);
   });
 });
 
